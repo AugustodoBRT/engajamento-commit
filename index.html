@@ -115,6 +115,47 @@ td .ig{color:var(--mut);font-size:11px;display:block;line-height:1.1}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chips span{background:var(--p2);border:1px solid var(--bd);border-radius:99px;padding:2px 9px;font-size:11.5px;animation:pop .4s both}
 .chips.bad span{border-color:#ff5d7340}
+/* posts view */
+.btn{background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:6px 12px;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--like);box-shadow:0 0 0 3px #5b8cff22}
+.btn svg{width:14px;height:14px}
+.pv{position:fixed;inset:0;z-index:20;background:#07090fe6;backdrop-filter:blur(6px);display:none;padding:14px 16px}
+.pv.on{display:block;animation:fade .2s forwards;opacity:0}
+.pvin{height:100%;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:12px;min-height:0}
+.pvl,.pvd{background:var(--p);border:1px solid var(--bd);border-radius:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pc{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:11px;padding:9px 10px;color:var(--tx);font:inherit;cursor:pointer;margin-bottom:4px}
+.pc:hover{background:var(--p2)}
+.pc.on{background:var(--p2);border-color:var(--like)}
+.pc .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3;margin:2px 0 5px}
+.pc .mm{display:flex;gap:10px;color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.pc .mm b{color:var(--tx);font-weight:650}
+.pdh{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 10px;border-bottom:1px solid var(--bd)}
+.pdh h3{font-size:15px;line-height:1.3;font-weight:650}
+.pdh a{color:var(--like2);font-size:11.5px;text-decoration:none;white-space:nowrap}
+.pdh a:hover{text-decoration:underline}
+.x{margin-left:auto;flex:none;background:transparent;border:1px solid var(--bd);color:var(--mut);border-radius:9px;width:30px;height:30px;cursor:pointer;font-size:16px;line-height:1}
+.x:hover{color:var(--tx);border-color:var(--mut)}
+.back{display:none}
+#pvx1{display:none}
+.pk{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px}
+.pk div{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:6px 12px}
+.pk b{font-size:17px;display:block;font-variant-numeric:tabular-nums}.pk small{color:var(--mut);font-size:11px}
+.pft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+.pft .ctl{flex:1;min-width:160px}.pft input{width:100%;max-width:none}
+.pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 16px 14px;overflow:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:var(--bd) transparent;align-items:start}
+.pcol h4{font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.2px;color:var(--mut);margin:4px 0 6px;display:flex;align-items:center;gap:2px}
+.pp{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;padding:5px 6px;border-radius:8px}
+.pp:hover{background:var(--p2)}
+.pp .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1.2}
+.pp .h{color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp .h a{color:inherit;text-decoration:none}.pp .h a:hover{color:var(--like2)}
+.pp .cm{grid-column:2;background:var(--p2);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;font-size:12px;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+.fx{font-size:9.5px;padding:1px 6px;border-radius:99px;background:#7f8aa322;color:var(--mut);margin-left:4px;vertical-align:1px}
+@media (max-width:1100px){.pcols{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .pv{padding:0}.pvin{grid-template-columns:1fr;gap:0}.pvl,.pvd{border-radius:0;border:0}
+  .pv.det .pvl{display:none}#pvx1{display:inline-block}.pv:not(.det) .pvd{display:none}.back{display:inline-block}.pcols{grid-template-columns:1fr}
+}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
@@ -134,6 +175,7 @@ td .ig{color:var(--mut);font-size:11px;display:block;line-height:1.1}
     <label class="ctl"><span>Post</span><select id="post"></select></label>
     <label class="ctl" title="Peso de cada curtida"><span>peso curtida</span><input id="wl" type="number" min="0" step="0.5" value="1"></label>
     <label class="ctl" title="Peso de cada comentário"><span>peso coment.</span><input id="wc" type="number" min="0" step="0.5" value="3"></label>
+    <button class="btn" id="openPosts" title="Ver quem curtiu e comentou em cada post"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>Ver posts</button>
   </header>
 
   <section class="kpis" id="kpis"></section>
@@ -169,6 +211,16 @@ td .ig{color:var(--mut);font-size:11px;display:block;line-height:1.1}
   </section>
 </div>
 
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Posts analisados">
+  <div class="pvin">
+    <div class="pvl">
+      <div class="ph"><h2>Posts analisados</h2><span class="mut" id="pvn" style="margin-left:auto"></span><button class="x" id="pvx1" title="Fechar (Esc)">×</button></div>
+      <div class="scroll" id="pvlist"></div>
+    </div>
+    <div class="pvd" id="pvd"></div>
+  </div>
+</div>
+
 <script src="data.js"></script>
 <script>
 const {membros,posts}=window.DATA;
@@ -179,7 +231,7 @@ $('#mes').innerHTML='<option value="">Todos os meses</option>'+meses.map(m=>`<op
 let sortK='pts',sortDir=-1,tabSel='all';
 const h2m=new Map();membros.forEach((m,i)=>m.ig.forEach(h=>h2m.set(h.toLowerCase(),i)));
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
-const ini=n=>n.replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const ini=n=>n.replace(/\(.*?\)/g,'').trim().split(/\s+/).map(w=>w.replace(/^[^\p{L}\p{N}]+/u,'')).filter(Boolean).slice(0,2).map(w=>[...w][0]).join('').toUpperCase()||'?';
 const av=n=>`<div class="av" style="background:linear-gradient(135deg,hsl(${hue(n)} 70% 55%),hsl(${(hue(n)+40)%360} 70% 42%))">${esc(ini(n))}</div>`;
 const fd=d=>d.slice(8)+'/'+d.slice(5,7);
 
@@ -261,10 +313,11 @@ function renderChart(){
   const tip=$('#tip');
   box.querySelectorAll('rect').forEach(r=>{
     r.onmousemove=e=>{const d=data[+r.dataset.i],bx=box.getBoundingClientRect();
-      tip.innerHTML=`<b>${esc(d.p.titulo)}</b><span class="mut">${fd(d.p.data)}</span>`+MET.map(([k,nm,c])=>`<div><i class="dot" style="background:${c}"></i>${nm}: <b style="display:inline">${Math.round(d[k]*10)/10}</b></div>`).join('');
+      tip.innerHTML=`<b>${esc(d.p.titulo)}</b><span class="mut">${fd(d.p.data)} · clique para ver quem engajou</span>`+MET.map(([k,nm,c])=>`<div><i class="dot" style="background:${c}"></i>${nm}: <b style="display:inline">${Math.round(d[k]*10)/10}</b></div>`).join('');
       tip.style.opacity=1;tip.style.transform='none';
       tip.style.left=Math.min(bx.width-tip.offsetWidth-6,Math.max(4,e.clientX-bx.left+12))+'px';tip.style.top=Math.max(4,e.clientY-bx.top-tip.offsetHeight-10)+'px'};
     r.onmouseleave=()=>{tip.style.opacity=0};
+    r.style.cursor='pointer';r.onclick=()=>{tip.style.opacity=0;openPost(data[+r.dataset.i].p.id)};
   });
 }
 function render(){
@@ -318,6 +371,70 @@ $('#q').oninput=()=>renderView();
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{tabSel=t.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));renderView()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(renderChart,120)});
 fillPosts();render();
+
+/* ---------- posts: detalhe por post ---------- */
+let pvSel=null,pvF='all';
+// guarda o post aberto na URL (#post/ID) para dar pra compartilhar o link; no file:// alguns navegadores bloqueiam
+const setHash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+const byDate=()=>[...posts].sort((a,b)=>b.data.localeCompare(a.data)||b.id.localeCompare(a.id));
+const pvPosts=()=>{const m=$('#mes').value;return byDate().filter(p=>!m||p.data.startsWith(m))};
+const mOf=h=>{const i=h2m.get(h.toLowerCase());return i==null?null:membros[i]};
+const nm=(p,h)=>{const m=mOf(h);return m?m.nome:(p.nomes?.[h]||'').trim()||'@'+h};
+function pStats(p){const s=new Set();[...p.curtidas,...p.comentarios].forEach(h=>{const i=h2m.get(h.toLowerCase());if(i!=null)s.add(i)});return {eng:s.size,set:s}}
+function renderPvList(){
+  const ps=pvPosts();
+  $('#pvn').textContent=ps.length+(ps.length===1?' post':' posts');
+  $('#pvlist').innerHTML=ps.map(p=>{const {eng}=pStats(p);return `<button class="pc ${p.id===pvSel?'on':''}" data-id="${esc(p.id)}"><span class="mut" style="font-size:11px">${fd(p.data)}/${p.data.slice(0,4)}</span><span class="tt">${esc(p.titulo)}</span>
+    <span class="mm"><span><i class="dot" style="background:var(--like)"></i><b>${p.curtidas.length}</b> curt.</span><span><i class="dot" style="background:var(--com)"></i><b>${p.comentarios.length}</b> coment.</span><span><i class="dot" style="background:var(--ok)"></i><b>${eng}</b> membros</span></span></button>`}).join('')||'<div class="mut">Nenhum post neste mês.</div>';
+  $('#pvlist').querySelectorAll('.pc').forEach(b=>b.onclick=()=>openPost(b.dataset.id));
+}
+function person(p,h,kind){
+  const m=mOf(h),n=nm(p,h),txt=kind==='c'&&p.textos?.[h];
+  const list=txt?(Array.isArray(txt)?txt:[txt]):[];
+  return `<div class="pp">${av(n.replace(/^@/,''))}<div style="min-width:0"><div class="n">${esc(n)}${m?(m.provavel?'<span class="tg" title="correspondência provável">provável</span>':''):'<span class="fx" title="Não está na lista de membros">fora do time</span>'}</div>
+    <div class="h"><a href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">@${esc(h)}</a></div></div>${list.map(t=>`<div class="cm">${esc(t)}</div>`).join('')}</div>`;
+}
+function renderPvDetail(){
+  const p=posts.find(x=>x.id===pvSel),box=$('#pvd');
+  if(!p){box.innerHTML='<div class="mut" style="padding:20px">Escolha um post na lista.</div>';return}
+  const q=$('#pvq')?.value.trim().toLowerCase()||'';
+  const {eng,set}=pStats(p);
+  const keep=h=>{const isM=!!mOf(h);if(pvF==='m'&&!isM)return false;if(pvF==='o'&&isM)return false;return !q||(h+' '+nm(p,h)).toLowerCase().includes(q)};
+  const sortP=a=>[...a].sort((x,y)=>(!!mOf(y)-!!mOf(x))||nm(p,x).localeCompare(nm(p,y),'pt-BR'));
+  const cs=sortP(p.comentarios.filter(keep)),ls=sortP(p.curtidas.filter(keep));
+  const zero=membros.filter((m,i)=>!set.has(i)&&(!q||(m.nome+' '+m.ig.join(' ')).toLowerCase().includes(q))).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const showZero=pvF!=='o';
+  const ok=p.url&&/^https:\/\/www\.instagram\.com\//.test(p.url);
+  box.innerHTML=`<div class="pdh"><button class="x back" id="pvb" title="Voltar">‹</button><div style="min-width:0"><div class="mut" style="font-size:11.5px">${fd(p.data)}/${p.data.slice(0,4)}${ok?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">abrir no Instagram ↗</a>`:''}</div><h3>${esc(p.titulo)}</h3></div><button class="x" id="pvx2" title="Fechar (Esc)">×</button></div>
+    <div class="pk"><div><b style="color:var(--like)">${p.curtidas.length}</b><small>curtidas</small></div><div><b style="color:var(--com)">${p.comentarios.length}</b><small>pessoas comentaram</small></div><div><b style="color:var(--ok)">${eng}</b><small>membros engajaram</small></div><div><b style="color:var(--bad)">${membros.length-eng}</b><small>membros não engajaram</small></div></div>
+    <div class="pft"><div class="tabs" style="margin-left:0"><button class="tab ${pvF==='all'?'on':''}" data-f="all">Todos</button><button class="tab ${pvF==='m'?'on':''}" data-f="m">Só membros</button><button class="tab ${pvF==='o'?'on':''}" data-f="o">Fora do time</button></div>
+      <label class="ctl"><span>buscar</span><input id="pvq" placeholder="nome ou @…" value="${esc(q)}"></label></div>
+    <div class="pcols">
+      <div class="pcol"><h4><i class="dot" style="background:var(--com)"></i>Comentaram (${cs.length})</h4>${cs.map(h=>person(p,h,'c')).join('')||'<div class="mut">Ninguém.</div>'}</div>
+      <div class="pcol"><h4><i class="dot" style="background:var(--like)"></i>Curtiram (${ls.length})</h4>${ls.map(h=>person(p,h,'l')).join('')||'<div class="mut">Ninguém.</div>'}</div>
+      ${showZero?`<div class="pcol"><h4><i class="dot" style="background:var(--bad)"></i>Membros que não engajaram (${zero.length})</h4>${zero.map(m=>`<div class="pp">${av(m.nome)}<div style="min-width:0"><div class="n">${esc(m.nome)}</div><div class="h">${m.ig.length?'@'+esc(m.ig.join(', @')):'sem @ cadastrado'}</div></div></div>`).join('')||'<div class="mut">Todo mundo engajou.</div>'}</div>`:''}
+    </div>`;
+  box.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{pvF=t.dataset.f;renderPvDetail()});
+  const inp=$('#pvq');inp.oninput=()=>{const pos=inp.selectionStart;renderPvDetail();const n=$('#pvq');n.focus();n.setSelectionRange(pos,pos)};
+  $('#pvx2').onclick=closePosts;$('#pvb').onclick=()=>{$('#pv').classList.remove('det');setHash('#posts')};
+}
+function openPost(id){
+  pvSel=id;$('#pv').classList.add('on','det');document.body.style.overflow='hidden';
+  setHash('#post/'+encodeURIComponent(id));
+  renderPvList();renderPvDetail();
+}
+function openPosts(){
+  const ps=pvPosts(),cur=$('#post').value;
+  if(cur)return openPost(cur);
+  pvSel=pvSel&&ps.some(p=>p.id===pvSel)?pvSel:ps[0]?.id||null;
+  $('#pv').classList.add('on');$('#pv').classList.remove('det');document.body.style.overflow='hidden';
+  setHash('#posts');renderPvList();renderPvDetail();
+}
+function closePosts(){$('#pv').classList.remove('on','det');const q=$('#pvq');if(q)q.value='';document.body.style.overflow='';setHash('')}
+$('#openPosts').onclick=openPosts;$('#pvx1').onclick=closePosts;
+$('#pv').onclick=e=>{if(e.target.id==='pv')closePosts()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pv').classList.contains('on'))closePosts()});
+(()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='posts')openPosts();else if(h.startsWith('post/')&&posts.some(p=>p.id===h.slice(5)))openPost(h.slice(5))})();
 </script>
 </body>
 </html>
